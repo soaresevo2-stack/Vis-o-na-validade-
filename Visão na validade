@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visão na Validade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f3f5;--card:#fff;--tx:#23262b;--mut:#6b717b;--bd:#dcdfe4;--pri:#c8102e;--prih:#a50d26;--head:#2b2e34;--alertbg:#c8102e;--alerttx:#fff;--warnbg:#fde7ea;--warn:#a50d26;--okbg:#e8eaed;--ok:#4b515b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181c;--card:#212429;--tx:#eceef1;--mut:#9aa1ab;--bd:#343840;--pri:#e0233f;--prih:#c8102e;--head:#0f1114;--alertbg:#c8102e;--warnbg:#3d1a20;--warn:#ff8d9c;--okbg:#2e3239;--ok:#b4bac4}}
+:root[data-theme="dark"]{--bg:#16181c;--card:#212429;--tx:#eceef1;--mut:#9aa1ab;--bd:#343840;--pri:#e0233f;--prih:#c8102e;--head:#0f1114;--alertbg:#c8102e;--warnbg:#3d1a20;--warn:#ff8d9c;--okbg:#2e3239;--ok:#b4bac4}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--tx);font:400 16px/1.45 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1,h2,h3{font-family:inherit;letter-spacing:-.01em}
+.top{background:var(--head);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:4px solid var(--pri)}
+.top h1{font-size:19px;font-weight:700;margin:0}
+.top small{display:block;font-size:12px;font-weight:400;color:#c3c7ce;margin-top:2px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px}
+label{display:block;font-size:13px;font-weight:500;color:var(--mut);margin:10px 0 4px}
+input{width:100%;padding:12px;font:inherit;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+input:focus{outline:2px solid var(--pri);outline-offset:0;border-color:var(--pri)}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 16px;background:var(--pri);color:#fff;cursor:pointer}
+button:hover{background:var(--prih)}
+button.sec{background:transparent;color:var(--pri);border:1px solid var(--bd);font-weight:500}
+button.sec:hover{background:var(--okbg)}
+.top button.sec{color:#fff;border-color:#555b66;padding:8px 14px}
+.top button.sec:hover{background:#3a3e46}
+.full{width:100%;margin-top:14px}
+#alerta{background:var(--alertbg);color:var(--alerttx);border-radius:14px;padding:14px 16px;margin-bottom:12px;display:none}
+#alerta b{display:block;margin-bottom:6px;font-weight:700}
+#alerta div{font-size:14px;margin-top:4px}
+.item{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.item h3{margin:0;font-size:16px;font-weight:600}
+.item small{color:var(--mut)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;margin-top:6px}
+.tag.w{background:var(--warnbg);color:var(--warn)}.tag.o{background:var(--okbg);color:var(--ok)}
+.vazio{color:var(--mut);text-align:center;padding:16px}
+#notif{font-size:13px;color:var(--mut);margin:0 0 12px}
+#login{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px;background:var(--head)}
+.lg-box{width:100%;max-width:380px;background:var(--card);border-radius:18px;padding:32px 24px;text-align:center;border-top:6px solid var(--pri)}
+.lg-box h1{margin:0 0 6px;font-size:28px;font-weight:800;color:var(--tx)}
+.lg-box h1 span{color:var(--pri)}
+.lg-sub{color:var(--mut);margin:0 0 24px;font-size:14px}
+.lg-rod{color:var(--mut);font-size:12px;margin:18px 0 0}
+</style>
+</head>
+<body>
+<section id="login">
+  <div class="lg-box">
+    <h1>Visão na <span>Validade</span></h1>
+    <p class="lg-sub">Criado pelo Grupo Veltrix</p>
+    <button class="full" id="lg-btn">Entrar</button>
+    <p class="lg-rod">© Grupo Veltrix</p>
+  </div>
+</section>
+
+<main id="app" style="display:none">
+<div class="top"><div><h1>Visão na Validade</h1><small>Grupo Veltrix</small></div><button class="sec" id="sair">Sair</button></div>
+<div id="alerta" role="alert"></div>
+<p id="notif"></p>
+
+<div class="card">
+  <label for="nome">Nome do produto</label>
+  <input id="nome" placeholder="Ex.: Leite integral 1L" autocomplete="off">
+  <label for="data">Data de validade</label>
+  <input id="data" type="date">
+  <p id="msg" role="alert" style="color:var(--pri);font-size:14px;margin:10px 0 0"></p>
+  <button class="full" id="add">Adicionar produto</button>
+</div>
+
+<div id="lista"></div>
+</main>
+
+<script>
+const KEY='validade:produtos', SK='validade:sessao', LIMITE_MESES=5;
+let produtos=[];
+try{produtos=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){produtos=[]}
+const $=id=>document.getElementById(id);
+const salvar=()=>{try{localStorage.setItem(KEY,JSON.stringify(produtos))}catch(e){}};
+const hoje=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const parse=s=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d)};
+const fmt=s=>parse(s).toLocaleDateString('pt-BR');
+function limite(){const d=hoje();d.setMonth(d.getMonth()+LIMITE_MESES);return d}
+function faltam(s){return Math.round((parse(s)-hoje())/864e5)}
+function txtDias(n){if(n<0)return 'Vencido há '+(-n)+(n===-1?' dia':' dias');if(n===0)return 'Vence hoje';return 'Faltam '+n+(n===1?' dia':' dias')}
+function perto(p){return parse(p.data)<limite()}
+
+function render(){
+  produtos.sort((a,b)=>a.data.localeCompare(b.data));
+  const lst=$('lista');
+  lst.innerHTML=produtos.length?'':'<div class="vazio">Nenhum produto cadastrado ainda.</div>';
+  produtos.forEach(p=>{
+    const w=perto(p),n=faltam(p.data);
+    const c=document.createElement('div');c.className='card item';
+    const i=document.createElement('div');
+    const h=document.createElement('h3');h.textContent=p.nome;
+    const s=document.createElement('small');s.textContent='Validade: '+fmt(p.data);
+    const t=document.createElement('div');
+    const tg=document.createElement('span');tg.className='tag '+(w?'w':'o');tg.textContent=w?'⚠ '+txtDias(n):txtDias(n);
+    t.appendChild(tg);i.append(h,s,t);
+    const b=document.createElement('button');b.className='sec';b.textContent='Dar baixa';
+    let pend=false;b.onclick=()=>{if(!pend){pend=true;b.textContent='Confirmar baixa';b.className='';setTimeout(()=>{pend=false;b.textContent='Dar baixa';b.className='sec'},4000);return}produtos=produtos.filter(x=>x.id!==p.id);salvar();render()};
+    c.append(i,b);lst.appendChild(c);
+  });
+  const av=produtos.filter(perto),box=$('alerta');
+  if(av.length){
+    box.style.display='block';
+    box.innerHTML='';
+    const b=document.createElement('b');
+    b.textContent='⚠ '+av.length+(av.length===1?' produto vence':' produtos vencem')+' em menos de '+LIMITE_MESES+' meses';
+    box.appendChild(b);
+    av.forEach(p=>{const d=document.createElement('div');d.textContent='• '+p.nome+' — '+fmt(p.data)+' ('+txtDias(faltam(p.data))+')';box.appendChild(d)});
+  }else box.style.display='none';
+}
+
+function estadoNotif(){
+  const el=$('notif');
+  if(!('Notification' in window)){el.textContent='Este navegador não oferece notificações; o aviso aparece aqui no app.';return}
+  if(Notification.permission==='granted')el.textContent='🔔 Notificações ativadas.';
+  else if(Notification.permission==='denied')el.textContent='🔕 Notificações bloqueadas nas configurações do navegador.';
+  else{el.innerHTML='';const b=document.createElement('button');b.className='sec';b.textContent='🔔 Ativar notificações';b.onclick=()=>{try{Notification.requestPermission().then(()=>{estadoNotif();notificar()})}catch(e){}};el.appendChild(b)}
+}
+function notificar(){
+  try{
+    if(!('Notification' in window)||Notification.permission!=='granted')return;
+    const av=produtos.filter(perto);if(!av.length)return;
+    const dia=new Date().toISOString().slice(0,10);
+    if(localStorage.getItem('validade:ultimoAviso')===dia)return;
+    const corpo=av.slice(0,4).map(p=>p.nome+' ('+fmt(p.data)+')').join(', ')+(av.length>4?' e mais '+(av.length-4):'');
+    new Notification('⚠ '+av.length+(av.length===1?' produto perto de vencer':' produtos perto de vencer'),{body:corpo});
+    localStorage.setItem('validade:ultimoAviso',dia);
+  }catch(e){}
+}
+
+$('add').onclick=()=>{
+  const nome=$('nome').value.trim(),data=$('data').value;
+  if(!nome||!data){$('msg').textContent='Preencha o nome do produto e a data de validade.';return}
+  produtos.push({id:Date.now()+Math.random().toString(16).slice(2),nome,data});
+  salvar();$('msg').textContent='';$('nome').value='';$('data').value='';render();
+  try{if('Notification' in window&&Notification.permission==='granted'){localStorage.removeItem('validade:ultimoAviso');notificar()}}catch(e){}
+};
+
+function mostrar(logado){$('login').style.display=logado?'none':'flex';$('app').style.display=logado?'block':'none'}
+function iniciar(){mostrar(true);render();estadoNotif();notificar()}
+$('lg-btn').onclick=()=>{try{localStorage.setItem(SK,'1')}catch(e){}iniciar()};
+$('sair').onclick=()=>{try{localStorage.removeItem(SK)}catch(e){}mostrar(false)};
+let logado=false;try{logado=localStorage.getItem(SK)==='1'}catch(e){}
+if(logado)iniciar();else mostrar(false);
+</script>
+</body>
+</html>
